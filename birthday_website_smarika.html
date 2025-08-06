@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Happy Birthday Dr. Smarika 🎂</title>
+  <link rel="icon" href="🎂">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #ffe0ec, #e0f7fa);
+      color: #333;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      text-align: center;
+      color: #ff69b4;
+      text-shadow: 1px 1px 2px #fff;
+    }
+    .welcome, .celebration, .wishes, .gallery, .timeline, .game, .final {
+      padding: 60px 20px;
+    }
+    .welcome {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #ffe0ec, #ffd5ec);
+    }
+    .welcome button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #ffd700;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    .hidden { display: none; }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: scale(1.05); }
+    .gallery img {
+      width: 200px;
+      height: auto;
+      margin: 10px;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover { transform: scale(1.1); }
+    .timeline-item {
+      margin: 30px 0;
+      padding: 20px;
+      background: #fff3f7;
+      border-left: 5px solid #ff69b4;
+    }
+    .balloon {
+      position: absolute;
+      width: 50px;
+      height: 70px;
+      background: red;
+      border-radius: 25px 25px 0 0;
+      transform: rotate(45deg);
+      animation: float 6s infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+    .game-section {
+      text-align: center;
+    }
+    .balloon-game {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .pop-balloon {
+      width: 60px;
+      height: 80px;
+      margin: 10px;
+      background: pink;
+      border-radius: 50% 50% 0 0;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .pop-balloon:active {
+      transform: scale(0.8);
+    }
+  </style>
+</head>
+<body>
+  <!-- Section 1: Welcome -->
+  <div class="welcome" id="welcome">
+    <h1>🎉 Happy Birthday, Dr. Smarika! 🎂</h1>
+    <p>You make the world a brighter place!</p>
+    <button onclick="enterSite()">Enter Celebration</button>
+  </div>
+
+  <!-- Section 2: Celebration -->
+  <div class="celebration hidden" id="celebration">
+    <h2>Wishing You a Day Full of Joy and Laughter! 🎈</h2>
+    <p style="text-align:center; max-width: 800px; margin:auto">Dear Dr. Smarika, your compassion and wisdom touch everyone around you. On this special day, may all your dreams blossom into reality. You deserve all the happiness in the world!</p>
+    <div style="text-align:center; margin-top:30px">
+      <button onclick="playSong()">Play Birthday Song 🎵</button>
+    </div>
+  </div>
+
+  <!-- Section 3: Wishes -->
+  <div class="wishes hidden" id="wishes">
+    <h2>💌 Wishes Gallery</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center">
+      <div class="card">Wishing you smiles, sunshine, and surprises!</div>
+      <div class="card">You are truly inspiring. Happy Birthday!</div>
+      <div class="card">May your day be filled with love and cake! 🎂</div>
+    </div>
+  </div>
+
+  <!-- Section 4: Photo Gallery -->
+  <div class="gallery hidden" id="gallery">
+    <h2>📸 Memory Lane</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center">
+      <img src="https://via.placeholder.com/200x150.png?text=Happy+Moment+1" alt="Memory 1">
+      <img src="https://via.placeholder.com/200x150.png?text=Happy+Moment+2" alt="Memory 2">
+      <img src="https://via.placeholder.com/200x150.png?text=Fun+Time+3" alt="Memory 3">
+    </div>
+  </div>
+
+  <!-- Section 5: Timeline -->
+  <div class="timeline hidden" id="timeline">
+    <h2>📜 Journey of Joy</h2>
+    <div class="timeline-item">🎓 Became a Doctor with Excellence</div>
+    <div class="timeline-item">💉 Healed countless lives with care</div>
+    <div class="timeline-item">💖 Loved and respected by all</div>
+    <div class="timeline-item">🎉 Today: Celebrating YOU</div>
+  </div>
+
+  <!-- Section 6: Game -->
+  <div class="game hidden" id="game">
+    <h2>🎯 Birthday Game - Pop the Balloons!</h2>
+    <div class="game-section">
+      <p>Click the balloons to pop them and reveal surprises!</p>
+      <div class="balloon-game" id="balloonGame">
+        <!-- Balloons will be added here by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 7: Final Message -->
+  <div class="final hidden" id="final">
+    <h2>🌟 Final Message</h2>
+    <p style="text-align:center; max-width: 800px; margin:auto">
+      Dr. Smarika, you are one in a million. Thank you for being such a bright light in this world. Wishing you a year filled with new adventures, beautiful moments, and boundless joy. 💖
+    </p>
+    <p style="text-align:center; margin-top:20px">— With love and admiration from everyone 🎁</p>
+  </div>
+
+  <script>
+    function enterSite() {
+      document.getElementById('welcome').style.display = 'none';
+      ['celebration', 'wishes', 'gallery', 'timeline', 'game', 'final'].forEach(id => {
+        document.getElementById(id).classList.remove('hidden');
+      });
+      launchConfetti();
+      createBalloons();
+    }
+
+    function playSong() {
+      let audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');
+      audio.play();
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 30; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = Math.random() * 100 + 'vw';
+        b.style.background = `hsl(${Math.random() * 360}, 70%, 70%)`;
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 8000);
+      }
+    }
+
+    function createBalloons() {
+      const gameContainer = document.getElementById('balloonGame');
+      for (let i = 0; i < 12; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'pop-balloon';
+        balloon.onclick = () => {
+          balloon.innerText = "🎉";
+          balloon.style.background = '#ff69b4';
+          balloon.style.pointerEvents = 'none';
+        };
+        gameContainer.appendChild(balloon);
+      }
+    }
+  </script>
+</body>
+</html>
